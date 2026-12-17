@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#080d17" />
     <meta name="description" content="Team up with up to three friends in Vanguard Force, a free online co-op run-and-gun game." />
     <title>Vanguard Force — Online Co-op</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: dark;
@@ -153,9 +153,10 @@
     </main>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="/socket.io/socket.io.js"></script>
+    <script src="config.js"></script>
+    <script src="socket.io/socket.io.js"></script>
     <script>
-      const socket = io();
+      const socket = io(window.VANGUARD_SOCKET_URL || undefined);
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
       const keys = { left: false, right: false, up: false, down: false, jump: false, shoot: false };

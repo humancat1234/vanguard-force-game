@@ -1,0 +1,1 @@
+window.VANGUARD_SOCKET_URL = '';

@@ -15,13 +15,15 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. To play wit
 
 ## Deploy for online play
 
-The game needs a Node.js host that supports persistent processes and WebSockets; static-only hosting will not work. One straightforward option is Render:
+The frontend can be published on GitHub Pages, but the multiplayer server needs a separate Node.js host that supports persistent processes and WebSockets.
 
-1. Import this repository as a **Web Service**.
-2. Set the build command to `npm install` and the start command to `npm start`.
-3. Deploy, open the provided HTTPS URL, create a party, and share the four-character code.
+1. Deploy `server.js` to a Node.js host. Set the build command to `npm install` and the start command to `npm start`.
+2. Set the backend environment variable `CLIENT_ORIGIN` to `https://humancat1234.github.io`.
+3. Copy the backend's HTTPS URL into `window.VANGUARD_SOCKET_URL` in `public/config.js`.
+4. In the repository settings, open **Pages** and select **GitHub Actions** as the build source. The workflow publishes the frontend on every push to `main`.
+5. Once Pages finishes deploying, open `https://humancat1234.github.io/vanguard-force-game/`, create a party, and share the site URL and four-character code.
 
-The server reads the port from `PORT`, as required by common Node.js hosting providers. Keep the service running while your party plays; rooms are held in memory and disappear when the server restarts.
+GitHub Pages must be available for this repository. Since it is currently private, this requires a GitHub plan that supports Pages for private repositories; otherwise, make the repository public in **Settings → General → Danger Zone**. The server reads its port from `PORT`. Rooms are held in memory and disappear when the server restarts.
 
 ## Controls
 
